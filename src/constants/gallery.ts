@@ -15,7 +15,7 @@ export interface GalleryItem {
 }
 
 export const GALLERY: readonly GalleryItem[] = [
-  { src: Lobby, alt: '대리석 접수 데스크와 금색 로고가 있는 해득금천한의원 로비', caption: '로비와 접수' },
+  { src: Lobby, alt: '대리석 접수 데스크와 금색 로고가 있는 해득금천한의원 로비', caption: '접수 / 대기실' },
   { src: Stair, alt: '해득금천한의원 간판이 붙은 나무 출입문', caption: '한의원 입구' },
   { src: Doc1, alt: '진료 책상과 추나 테이블이 놓인 원장 진료실', caption: '진료실' },
   { src: Doc2, alt: '추나 치료에 쓰는 전동 추나 테이블', caption: '추나 치료실' },

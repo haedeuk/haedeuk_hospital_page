@@ -11,11 +11,7 @@ export default function TreatmentTiles() {
     <section className={styles.treatments} aria-labelledby="treatments-title">
       <div className={styles.treatments__inner}>
         <div className={styles.treatments__head}>
-          <SectionHeading
-            id="treatments-title"
-            title="진료항목"
-            description="통증 치료부터 체질 한약, 입원 치료까지 진료합니다."
-          />
+          <SectionHeading id="treatments-title" title="진료항목" />
           <ButtonLink href="/treatments" variant="secondary">
             진료항목 자세히 보기
           </ButtonLink>

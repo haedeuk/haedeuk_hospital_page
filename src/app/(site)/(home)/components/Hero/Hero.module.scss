@@ -62,20 +62,11 @@
     gap: s.$gap-3;
   }
 
-  // 사진과 딥그린 패널이 한 덩어리. 모바일은 위아래, 데스크톱은 사진 왼쪽 아래에 패널이 걸친다.
-  &__visual {
-    position: relative;
-
-    @include media.desktop-up {
-      padding-bottom: s.$gap-11;
-    }
-  }
-
   &__photo {
     position: relative;
     aspect-ratio: 4 / 3;
     overflow: hidden;
-    border-radius: s.$shape-2xl s.$shape-2xl 0 0;
+    border-radius: s.$shape-2xl;
     background-color: var(--surface-muted);
 
     // 로고가 걸린 벽이 가운데 오도록
@@ -95,52 +86,7 @@
 
     @include media.desktop-up {
       aspect-ratio: 5 / 4;
-      border-radius: s.$shape-2xl;
     }
-  }
-
-  &__panel {
-    display: flex;
-    flex-direction: column;
-    gap: s.$gap-2;
-    padding: s.$gap-7;
-    border-radius: 0 0 s.$shape-2xl s.$shape-2xl;
-    color: var(--text-on-inverse);
-    background-color: var(--surface-inverse);
-    animation: rise 0.9s 0.25s m.$ease-out both;
-
-    :global(html.booting:not(.booted)) & {
-      animation-play-state: paused;
-    }
-
-    @include media.reduced-motion {
-      animation: none;
-    }
-
-    @include media.desktop-up {
-      position: absolute;
-      bottom: 0;
-      left: -(s.$gap-10);
-      width: 300px;
-      padding: s.$gap-8;
-      border-radius: s.$shape-2xl;
-    }
-  }
-
-  &__panelLabel {
-    color: var(--brand-gold-on-inverse);
-
-    @include t.label-medium;
-  }
-
-  &__panelTitle {
-    @include t.title-small;
-  }
-
-  &__panelText {
-    color: var(--text-on-inverse-muted);
-
-    @include t.body-small;
   }
 }
 

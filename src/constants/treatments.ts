@@ -24,7 +24,7 @@ export interface Treatment {
 export const TREATMENTS: readonly Treatment[] = [
   {
     id: 'traffic-accident',
-    title: '교통사고 치료',
+    title: '교통사고 후유증 치료',
     summary: '사고 뒤에 남은 통증과 불편함을 치료합니다.',
     description:
       '사고 직후에는 괜찮다가 며칠 지나 목과 허리 통증, 두통, 어지럼이 나타나기도 합니다.\n침, 약침, 추나, 한약으로 치료하고 회복될 때까지 재활 치료를 이어 갑니다.',
@@ -44,7 +44,7 @@ export const TREATMENTS: readonly Treatment[] = [
   },
   {
     id: 'pharmacopuncture',
-    title: '약침과 봉침',
+    title: '약침 / 봉침',
     summary: '한약재에서 정제한 약액을 경혈이나 아픈 부위에 놓는 치료입니다.',
     description:
       '부위와 증상에 맞는 약침을 골라 놓습니다.\n봉침은 꿀벌의 봉독을 정제해 쓰기 때문에 시술 전에 반응 검사를 먼저 합니다.',
@@ -82,10 +82,41 @@ export const TREATMENTS: readonly Treatment[] = [
     image: Admission2,
     alt: '침대와 TV가 있는 입원실',
   },
+  // 아래 세 항목은 2026-12-12 수정 요청으로 추가했다. 사진은 새 사진을 받기 전까지 기존 사진을 임시로 쓴다.
+  {
+    id: 'cosmetic-thread',
+    title: '미용매선',
+    summary: '얼굴에 몸에 녹는 의료용 실을 넣는 매선 시술입니다.',
+    description:
+      '얼굴의 경혈과 근육층에 몸에 녹는 의료용 실을 넣습니다.\n시술 부위와 횟수는 진찰 후 피부 상태에 맞춰 정합니다.',
+    points: ['얼굴 부위 매선', '진찰 후 시술 부위 결정', '시술 후 관리 안내'],
+    image: Needle,
+    alt: '흰 수건을 덮은 환자의 허리에 가는 침이 꽂혀 있는 모습',
+  },
+  {
+    id: 'diet',
+    title: '다이어트',
+    summary: '체질과 생활 습관을 살펴 한약과 침으로 체중 관리를 돕습니다.',
+    description:
+      '체질과 식습관, 생활 습관을 먼저 확인합니다.\n체질에 맞춘 한약과 침 치료를 함께 진행하고, 식단과 생활 습관을 안내해 드립니다.',
+    points: ['체질 진단', '체질에 맞춘 한약 처방', '식단과 생활 습관 안내'],
+    image: Doc2,
+    alt: '해득금천한의원 추나 치료실의 전동 추나 테이블',
+  },
+  {
+    id: 'gongjindan',
+    title: '공진단 / 경옥고',
+    summary: '체질과 건강 상태에 맞춰 공진단과 경옥고를 처방합니다.',
+    description:
+      '공진단과 경옥고는 기력이 떨어졌을 때 오래전부터 써 온 한약입니다.\n진찰 후 체질과 상태에 맞춰 처방하고 복용 방법을 안내해 드립니다.',
+    points: ['공진단', '경옥고', '복용 방법 안내'],
+    image: Doc1,
+    alt: '진료 책상과 치료 테이블이 놓인 원장 진료실',
+  },
 ];
 
 export const STRENGTHS = [
-  { title: '1:1 맞춤 진료', description: '체질과 증상을 살펴 치료와 처방을 정합니다.' },
-  { title: '당일 입원', description: '입원 치료가 필요하시면 그날 바로 입원하실 수 있습니다.' },
-  { title: '입원 전담 케어', description: '입원하신 동안 24시간 상태를 살핍니다.' },
+  { title: '1:1 맞춤 진료', description: '증상을 살펴 개개인 맞춤 치료와 처방을 진행합니다.' },
+  { title: '당일 입원', description: '진료 후 당일 바로 입원하실 수 있습니다.' },
+  { title: '입원 전담 케어', description: '전문 의료인이 24시간 상태를 살핍니다.' },
 ] as const;

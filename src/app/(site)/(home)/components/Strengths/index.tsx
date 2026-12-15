@@ -22,7 +22,6 @@ export default function Strengths() {
           <SectionHeading
             id="strengths-title"
             title={'환자의 입장에서\n최선을 다하겠습니다'}
-            description={'편하신 시간에 오셔서\n충분히 상담받아 보세요.'}
           />
           <ul className={styles.strengths__list} data-reveal-stagger="">
             {STRENGTHS.map((item) => (

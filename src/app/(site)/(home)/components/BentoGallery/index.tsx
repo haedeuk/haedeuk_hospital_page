@@ -5,8 +5,8 @@ import { GALLERY } from '@/constants/gallery';
 import { reveal } from '@/utils/ts/reveal';
 import styles from './BentoGallery.module.scss';
 
-// 로비, 진료실, 치료실, 입원실, 입구 다섯 장을 격자로
-const PICKS = ['로비와 접수', '진료실', '치료실', '입원실', '한의원 입구'];
+// 접수·대기실, 진료실, 치료실, 입원실, 입구 다섯 장을 격자로
+const PICKS = ['접수 / 대기실', '진료실', '치료실', '입원실', '한의원 입구'];
 const ITEMS = PICKS.map((caption) => GALLERY.find((item) => item.caption === caption)).filter((item) => item !== undefined);
 
 export default function BentoGallery() {
