@@ -1,12 +1,11 @@
-import { OG_CONTENT_TYPE, OG_SIZE, renderOgImage } from '@/lib/seo/ogImage';
+import { OG_SIZE } from '@/lib/seo/metadata';
+import { OG_CONTENT_TYPE, renderOgImage } from '@/lib/seo/ogImage';
 
-export const alt = '해득금천한의원, 체계적인 진료와 체질 맞춤 처방';
+// 하위 페이지는 파일을 따로 두지 않고 이 이미지를 함께 쓴다
+export const alt = '해득금천한의원';
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
 export default function Image() {
-  return renderOgImage({
-    title: '체계적인 진료, 체질 맞춤 처방',
-    description: '금천구 시흥사거리에서 365일 진료하고 입원실을 운영합니다',
-  });
+  return renderOgImage();
 }
