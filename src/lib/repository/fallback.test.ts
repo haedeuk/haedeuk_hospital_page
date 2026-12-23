@@ -1,23 +1,50 @@
 import { readFileSync } from 'node:fs';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { FEE_CATEGORIES } from '@/constants/fees';
-import { withFallback } from '@/lib/db/withFallback';
+import { isConnectionError, withFallback } from '@/lib/db/withFallback';
 import { FALLBACK_DOCTORS, FALLBACK_FEES } from './fallback';
 
 vi.mock('server-only', () => ({}));
 
 const SEED_SQL = readFileSync('prisma/migrations/20261016000100_seed_initial_data/migration.sql', 'utf8');
 
+// 휴면 중인 Supabase 풀러가 실제로 돌려준 오류 문구
+const PAUSED_ERROR = new Error('Database error. Code: `XX000`. Message: `(ENOTFOUND) tenant/user postgres.x not found`');
+const SQL_ERROR = new Error('column "photo_path" does not exist');
+
+describe('isConnectionError', () => {
+  it('DB 휴면·연결 오류를 구분한다', () => {
+    expect(isConnectionError(PAUSED_ERROR)).toBe(true);
+    expect(isConnectionError(new Error('connect ECONNREFUSED 127.0.0.1:6543'))).toBe(true);
+    expect(isConnectionError(SQL_ERROR)).toBe(false);
+  });
+});
+
 describe('withFallback', () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
   it('조회가 성공하면 조회 결과를 반환한다', async () => {
     const fallback = vi.fn(() => ['기본']);
     await expect(withFallback(() => Promise.resolve(['DB']), fallback)).resolves.toEqual(['DB']);
     expect(fallback).not.toHaveBeenCalled();
   });
 
-  it('조회가 실패하면 기본 데이터를 반환한다', async () => {
-    const query = () => Promise.reject(new Error('(ENOTFOUND) tenant/user postgres.x not found'));
-    await expect(withFallback(query, () => ['기본'])).resolves.toEqual(['기본']);
+  it('빌드 중 연결 오류가 나면 기본 데이터를 반환한다', async () => {
+    vi.stubEnv('NEXT_PHASE', 'phase-production-build');
+    await expect(withFallback(() => Promise.reject(PAUSED_ERROR), () => ['기본'])).resolves.toEqual(['기본']);
+  });
+
+  it('빌드 중이라도 연결 오류가 아니면 그대로 던진다', async () => {
+    vi.stubEnv('NEXT_PHASE', 'phase-production-build');
+    await expect(withFallback(() => Promise.reject(SQL_ERROR), () => ['기본'])).rejects.toThrow('photo_path');
+  });
+
+  // 운영 중에는 Next.js 가 마지막으로 성공한 페이지를 계속 제공하도록 오류를 넘긴다
+  it('빌드 단계가 아니면 연결 오류도 그대로 던진다', async () => {
+    vi.stubEnv('NEXT_PHASE', '');
+    await expect(withFallback(() => Promise.reject(PAUSED_ERROR), () => ['기본'])).rejects.toThrow('ENOTFOUND');
   });
 });
 
