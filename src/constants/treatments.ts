@@ -2,6 +2,8 @@ import Admission2 from '@/assets/images/gallery/admission2.png';
 import Doc1 from '@/assets/images/gallery/doc1.png';
 import Doc2 from '@/assets/images/gallery/doc2.png';
 import Treat1 from '@/assets/images/gallery/treat1.png';
+import DietBowl from '@/assets/images/treatment/diet.jpg';
+import HerbalBooks from '@/assets/images/treatment/gongjindan.jpg';
 import Injection from '@/assets/images/treatment/medicine.png';
 import Needle from '@/assets/images/treatment/treat.png';
 import type { StaticImageData } from 'next/image';
@@ -83,7 +85,7 @@ export const TREATMENTS: readonly Treatment[] = [
     image: Admission2,
     alt: '침대와 TV가 있는 입원실',
   },
-  // 아래 세 항목은 2026-12-12 수정 요청으로 추가했다. 사진은 새 사진을 받기 전까지 기존 사진을 임시로 쓴다.
+  // 아래 세 항목은 2026-12-12 수정 요청으로 추가했다. 미용매선 사진은 새 사진을 받기 전까지 통증매선 사진을 임시로 쓴다.
   {
     id: 'cosmetic-thread',
     title: '미용매선',
@@ -101,8 +103,8 @@ export const TREATMENTS: readonly Treatment[] = [
     description:
       '체질과 식습관, 생활 습관을 먼저 확인합니다.\n체질에 맞춘 한약과 침 치료를 함께 진행하고, 식단과 생활 습관을 안내해 드립니다.',
     points: ['체질 진단', '체질에 맞춘 한약 처방', '식단과 생활 습관 안내'],
-    image: Doc2,
-    alt: '해득금천한의원 추나 치료실의 전동 추나 테이블',
+    image: DietBowl,
+    alt: '퀴노아 위에 브로콜리와 방울토마토, 버섯을 올린 샐러드 그릇을 든 모습',
   },
   {
     id: 'gongjindan',
@@ -111,8 +113,8 @@ export const TREATMENTS: readonly Treatment[] = [
     description:
       '공진단과 경옥고는 기력이 떨어졌을 때 오래전부터 써 온 한약입니다.\n진찰 후 체질과 상태에 맞춰 처방하고 복용 방법을 안내해 드립니다.',
     points: ['공진단', '경옥고', '복용 방법 안내'],
-    image: Doc1,
-    alt: '진료 책상과 치료 테이블이 놓인 원장 진료실',
+    image: HerbalBooks,
+    alt: '한의서 위에 놓인 약재 그릇과 막자사발, 유리 부항',
   },
 ];
 
