@@ -1,5 +1,5 @@
 import { CLINIC } from '@/constants/clinic';
-import { getFees } from '@/lib/repository/fees';
+import { getPublicFees } from '@/lib/repository/fees';
 import { formatDate } from '@/utils/ts/formatDate';
 import { formatFee } from '@/utils/ts/formatFee';
 import { groupFees, latestUpdatedAt } from '@/utils/ts/groupFees';
@@ -7,7 +7,7 @@ import { reveal } from '@/utils/ts/reveal';
 import styles from './FeeTable.module.scss';
 
 export default async function FeeTable() {
-  const fees = await getFees();
+  const fees = await getPublicFees();
   const groups = groupFees(fees);
   const updatedAt = latestUpdatedAt(fees);
 

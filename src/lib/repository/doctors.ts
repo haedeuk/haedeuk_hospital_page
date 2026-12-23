@@ -2,7 +2,9 @@ import 'server-only';
 import { cache } from 'react';
 import { z } from 'zod';
 import { withRetry } from '@/lib/db/retry';
+import { withFallback } from '@/lib/db/withFallback';
 import { prisma } from '@/lib/prisma';
+import { FALLBACK_DOCTORS } from '@/lib/repository/fallback';
 import { getDoctorPhotoUrl } from '@/lib/supabase/env';
 import type { Doctor as DoctorRow } from '@/generated/prisma/client';
 import type { Doctor } from '@/types/domain';
@@ -26,11 +28,17 @@ function toDoctor(row: DoctorRow): Doctor {
 // cache: 한 요청 안에서 같은 조회를 한 번만 한다 (예: 메타데이터와 목록이 같은 의사 목록을 읽을 때)
 // withRetry: 풀러 연결이 순간적으로 끊기면 한 번 다시 묻는다
 
-// 공개 화면: 노출 중인 의사만, 관리자가 정한 순서대로
-export const getPublishedDoctors = cache(async (): Promise<Doctor[]> => {
-  const rows = await withRetry(() => prisma.doctor.findMany({ where: { isPublished: true }, orderBy: ORDER }));
-  return rows.map(toDoctor);
-});
+// 공개 화면: 노출 중인 의사만, 관리자가 정한 순서대로. DB 에 연결하지 못하면 기본 데이터를 표시한다.
+export const getPublishedDoctors = cache(
+  (): Promise<Doctor[]> =>
+    withFallback(
+      async () => {
+        const rows = await withRetry(() => prisma.doctor.findMany({ where: { isPublished: true }, orderBy: ORDER }));
+        return rows.map(toDoctor);
+      },
+      () => [...FALLBACK_DOCTORS],
+    ),
+);
 
 // 관리자 화면: 숨긴 의사까지
 export const listDoctors = cache(async (): Promise<Doctor[]> => {
