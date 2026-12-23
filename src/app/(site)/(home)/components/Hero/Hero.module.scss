@@ -30,6 +30,9 @@
     flex-direction: column;
     align-items: flex-start;
     gap: s.$gap-7;
+
+    // 설명 문구가 이 칸의 폭(cqi)에 맞춰 글자 크기를 정한다. 문구가 칸을 넓히지 않는다
+    container-type: inline-size;
     animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
 
     // 보딩화면이 떠 있는 동안 멈춰 있다가 걷히면 이어서 재생한다
@@ -51,9 +54,20 @@
   &__description {
     max-width: 30em;
     color: var(--text-secondary);
-    white-space: pre-line;
+
+    // 줄은 문구의 \n 에서만 나눈다
+    white-space: pre;
 
     @include t.body-large;
+
+    // 둘째 줄(약 23.4em)이 칸 폭 안에 들어가도록 글자 크기를 칸 폭에 맞춘다. 칸이 넓으면 기본 크기 그대로다
+    @include media.tablet-down {
+      font-size: min(16px, 100cqi / 23.6);
+    }
+
+    @include media.desktop-up {
+      font-size: min(17px, 100cqi / 23.6);
+    }
   }
 
   &__actions {
@@ -69,10 +83,9 @@
     border-radius: s.$shape-2xl;
     background-color: var(--surface-muted);
 
-    // 로고가 걸린 벽이 가운데 오도록
+    // 한의원 둘러보기의 사진과 같이 가운데를 기준으로 자른다. 로고가 사진 가운데에 있다
     img {
       object-fit: cover;
-      object-position: 62% 50%;
       animation: settle 1.6s m.$ease-out both;
 
       :global(html.booting:not(.booted)) & {

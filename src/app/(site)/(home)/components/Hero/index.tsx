@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import LobbyPhoto from '@/assets/images/hero-2.jpg';
+import LobbyPhoto from '@/assets/images/hero-lobby.jpg';
 import ButtonLink from '@/components/ButtonLink';
 import { CalendarIcon, PhoneIcon } from '@/components/Icons';
 import { CLINIC, CLINIC_LINKS } from '@/constants/clinic';
@@ -31,13 +31,13 @@ export default function Hero() {
         <div className={styles.hero__photo}>
           <Image
             src={LobbyPhoto}
-            alt="대리석 벽과 금색 로고가 있는 해득금천한의원 로비"
+            alt="대리석 접수 데스크와 금색 로고가 있는 해득금천한의원 로비"
             placeholder="blur"
             priority
             quality={90}
             fill
-            // 가로 사진을 칸에 맞춰 자르므로 실제로 그려지는 폭은 칸보다 넓다 (모바일 4:3 → 약 1.34배, 데스크톱 5:4 → 약 1.42배)
-            sizes="(width <= 900px) 134vw, 880px"
+            // 가로 사진을 칸에 맞춰 자르므로 실제로 그려지는 폭은 칸보다 넓다 (모바일 4:3 → 약 1.29배, 데스크톱 5:4 → 약 1.38배)
+            sizes="(width <= 900px) 129vw, 860px"
           />
         </div>
       </div>

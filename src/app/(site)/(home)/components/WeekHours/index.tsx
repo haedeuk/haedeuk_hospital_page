@@ -1,5 +1,4 @@
-import { LUNCH_BREAK, OPENING_HOURS } from '@/constants/clinic';
-import { formatClock } from '@/utils/ts/formatDate';
+import { OPENING_HOURS } from '@/constants/clinic';
 import { reveal } from '@/utils/ts/reveal';
 import styles from './WeekHours.module.scss';
 
@@ -39,9 +38,7 @@ export default function WeekHours() {
           <h2 className={styles.week__title} id="week-title">
             365일 연중무휴
           </h2>
-          <p className={styles.week__description}>
-            {`일요일과 공휴일에도 진료합니다.\n점심시간은 ${formatClock(LUNCH_BREAK.open)}부터 ${formatClock(LUNCH_BREAK.close)}까지입니다.`}
-          </p>
+          <p className={styles.week__description}>일요일과 공휴일에도 진료합니다.</p>
         </div>
         <ol className={styles.week__days} data-reveal-stagger="">
           {DAYS.map((day) => (
