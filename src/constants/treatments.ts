@@ -8,6 +8,7 @@ import type { StaticImageData } from 'next/image';
 
 // 진료항목 문구 — 네이버 플레이스 소개글을 바탕으로 쓴 초안, 원장님 검수 필요.
 // 의료법 제56조(의료광고 금지 사항)에 따라 치료 효과를 보장하거나 다른 기관과 비교하는 표현을 쓰지 않는다.
+// 한의원 요청으로 쓰지 않는 표현: 전문·전문적인, 최고, 최초, 유일, 최첨단, 완치, 안전한 한약, 다른 병원보다 좋은.
 // 보험 적용·가격·상품명 같은 비용 이야기는 넣지 않고, 치료가 무엇이고 어떻게 진행되는지만 안내한다.
 // description 의 \n 은 문장 사이 줄바꿈이다.
 
@@ -118,5 +119,5 @@ export const TREATMENTS: readonly Treatment[] = [
 export const STRENGTHS = [
   { title: '1:1 맞춤 진료', description: '증상을 살펴 개개인 맞춤 치료와 처방을 진행합니다.' },
   { title: '당일 입원', description: '진료 후 당일 바로 입원하실 수 있습니다.' },
-  { title: '입원 전담 케어', description: '전문 의료인이 24시간 상태를 살핍니다.' },
+  { title: '입원 전담 케어', description: '의료진이 24시간 상태를 살핍니다.' },
 ] as const;

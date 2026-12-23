@@ -11,7 +11,7 @@ export default function Facilities() {
         <SectionHeading
           id="facilities-title"
           title="시설 둘러보기"
-          description="편안하고 쾌적한 공간에서 진료와 입원 치료를 받으실 수 있습니다."
+          description="편안하고 쾌적한 공간에서 맞춤 진료와 치료를 받으실 수 있습니다."
         />
         <ul className={styles.facilities__grid} data-reveal-stagger="">
           {GALLERY.map((item) => (
